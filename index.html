@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Validade em Dia</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Menu: troca a tela exibida sem recarregar a página -->
+  <aside class="menu">
+    <h1>Validade <br>em Dia</h1>
+    <nav>
+      <button class="menu-item ativo" data-tela="painel">Painel</button>
+      <button class="menu-item" data-tela="produtos">Produtos</button>
+      <button class="menu-item" data-tela="cadastro">Cadastrar</button>
+    </nav>
+    <a href="http://127.0.0.1:5000/" target="_blank">Documentação da API</a>
+  </aside>
+
+  <main>
+    <p id="aviso" class="aviso" role="status" hidden></p>
+
+    <!-- Tela 1: lotes separados por situação -->
+    <section id="tela-painel" class="tela">
+      <header class="topo">
+        <h2>O que precisa sair primeiro</h2>
+        <input type="search" id="busca" placeholder="Buscar produto ou categoria"
+               aria-label="Buscar produto ou categoria">
+      </header>
+
+      <p id="resumo-valores" class="resumo"></p>
+
+      <div class="quadro">
+        <div class="coluna vencido">
+          <h3>Vencidos <span id="total-vencido">0</span></h3>
+          <div id="lista-vencido"></div>
+        </div>
+        <div class="coluna a_vencer">
+          <h3>Vencem em breve <span id="total-a_vencer">0</span></h3>
+          <div id="lista-a_vencer"></div>
+        </div>
+        <div class="coluna em_dia">
+          <h3>Em dia <span id="total-em_dia">0</span></h3>
+          <div id="lista-em_dia"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tela 2: produtos cadastrados -->
+    <section id="tela-produtos" class="tela" hidden>
+      <header class="topo">
+        <h2>Produtos</h2>
+      </header>
+      <div id="lista-produtos" class="grade"></div>
+    </section>
+
+    <!-- Tela 3: formulários -->
+    <section id="tela-cadastro" class="tela" hidden>
+      <header class="topo">
+        <h2>Cadastrar</h2>
+      </header>
+      <div class="formularios">
+        <form id="form-lote">
+          <h3>Novo lote</h3>
+          <p>Use quando chegar mercadoria de um produto já cadastrado.</p>
+          <label>Produto
+            <select name="produto_id" id="select-produto" required></select>
+          </label>
+          <label>Data de validade
+            <input type="date" name="data_validade" required>
+          </label>
+          <label>Quantidade
+            <input type="number" name="quantidade" min="1" max="100000" required>
+          </label>
+          <label>Preço de custo por unidade (R$)
+            <input type="number" name="preco_custo" min="0" step="0.01" required>
+          </label>
+          <button type="submit" class="botao">Cadastrar lote</button>
+        </form>
+
+        <form id="form-produto">
+          <h3>Novo produto</h3>
+          <p>Cadastre o produto uma vez só. Depois, adicione os lotes.</p>
+          <label>Nome
+            <input type="text" name="nome" maxlength="100" required>
+          </label>
+          <label>Categoria
+            <select name="categoria" required>
+              <option>Bebidas</option>
+              <option>Congelados</option>
+              <option>Hortifrúti</option>
+              <option>Laticínios</option>
+              <option>Mercearia</option>
+              <option>Padaria</option>
+              <option>Outros</option>
+            </select>
+          </label>
+          <label>Avisar quantos dias antes de vencer
+            <input type="number" name="dias_aviso" min="0" max="365" value="7" required>
+          </label>
+          <button type="submit" class="botao">Cadastrar produto</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Janela para dar baixa em um lote -->
+  <dialog id="janela-baixa">
+    <form id="form-baixa">
+      <h3>Dar baixa</h3>
+      <p id="texto-baixa"></p>
+      <label>Unidades vendidas ou descartadas
+        <input type="number" name="quantidade" min="1" required>
+      </label>
+      <p id="erro-baixa" class="erro" role="alert"></p>
+      <div class="acoes">
+        <button type="submit" class="botao">Dar baixa</button>
+        <button type="button" class="botao-simples" data-fechar>Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Janela com os lotes de um produto -->
+  <dialog id="janela-produto">
+    <h3 id="detalhe-nome"></h3>
+    <p id="detalhe-info"></p>
+    <ul id="detalhe-lotes"></ul>
+    <button type="button" class="botao-simples" data-fechar>Fechar</button>
+  </dialog>
+
+  <script src="api.js"></script>
+  <script src="scripts.js"></script>
+</body>
+</html>
